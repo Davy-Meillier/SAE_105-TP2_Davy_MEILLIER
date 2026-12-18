@@ -4,37 +4,67 @@ donnee = []
 temp_in = []
 temp_out =[]
 alt = []
+time = []
+time_conv = []
+
 
 
 with open(r"SAE 105\TP2\Donnees.csv", newline="") as csvfile :
     reader=csv.reader(csvfile,delimiter=';')
     for row in reader:
         donnee.append(row)
-        
-# print(donnee)
 
-donnee=[[float(donnee[i+1][3]),float(donnee[i+1][5]),float(donnee[i+1][6])] for i in range(len(donnee)-1)]
+
+donnee=[[donnee[i+1][0],float(donnee[i+1][3]),float(donnee[i+1][5]),float(donnee[i+1][6])] for i in range(len(donnee)-1)]
 
 print(donnee)
 
-
 for line in donnee :
-    temp_in.append(line[1])
-    temp_out.append(line[2])
-    alt.append(line[0])
+    temp_in.append(line[2])
+    temp_out.append(line[3])
+    alt.append(line[1])
+    time.append(line[0])
 
-print(temp_out)
-print(temp_in)
-print(alt)
+##### Conversion des horraires #####
 
+
+for ch in time:
+    h, m, s, cs = ch.split(':')
+    time_conv.append(int(h) + int(m)/60 + int(s)/3600 + int(cs)/360000)
+
+
+
+
+import numpy as np 
 import matplotlib.pyplot as plt 
 
-plt.plot(alt,temp_in)
-plt.plot(alt,temp_out)
+x = time
+y1 = temp_in
+y2 = temp_out
+y3 = alt
+
+fig, ax1 = plt.subplots(figsize = (20,20))
+
+##### Axe Temp Exterieur et Intérieur #####
+ax1.plot(x,y1,color='r',label="Température intérieure")
+ax1.plot(x,y2, color='g',label="Température extérieur")
+ax1.set_xlabel("Temps")
+ax1.set_ylabel("Température (°C)")
+
+##### Axe Altitude #####
+ax2 = ax1.twinx()
+ax2.plot(x,y3,color='b',label="Altitude du ballon")
+ax2.set_ylabel("Altitude (m)", color='b')
+
+fig.legend(loc='upper left', bbox_to_anchor=(0.4, 0.85))
+
+#plt.xticks(np.arange(11,75, 16,75, 0.25))
+
+plt.title("Graphique de la température par rapport à l'altitude en fonction du temps")
 plt.show()
 
 
-
+print(time_conv)
 
 
 
