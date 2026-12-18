@@ -1,0 +1,41 @@
+import csv
+
+donnee = []
+temp_in = []
+temp_out =[]
+alt = []
+
+
+with open(r"SAE 105\TP2\Donnees.csv", newline="") as csvfile :
+    reader=csv.reader(csvfile,delimiter=';')
+    for row in reader:
+        donnee.append(row)
+        
+# print(donnee)
+
+donnee=[[float(donnee[i+1][3]),float(donnee[i+1][5]),float(donnee[i+1][6])] for i in range(len(donnee)-1)]
+
+print(donnee)
+
+
+for line in donnee :
+    temp_in.append(line[1])
+    temp_out.append(line[2])
+    alt.append(line[0])
+
+print(temp_out)
+print(temp_in)
+print(alt)
+
+import matplotlib.pyplot as plt 
+
+plt.plot(alt,temp_in)
+plt.plot(alt,temp_out)
+plt.show()
+
+
+
+
+
+
+
